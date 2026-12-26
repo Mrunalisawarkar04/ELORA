@@ -1,0 +1,121 @@
+:root {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-architectural: "Cinzel", Georgia, serif;
+  --font-body: "Manrope", Arial, sans-serif;
+
+  --ivory: #f3eee4;
+  --limestone: #d9cdb6;
+  --gold: #b69d6e;
+  --gold-bright: #ddc99e;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.08;
+}
+
+.eyebrow,
+.stage-tag,
+.hud-index,
+.location-pill,
+.minimap-caption,
+.toast-eyebrow,
+.challenge-list small,
+.wings-sub,
+.map-dest-index,
+.strip-index {
+  font-family: var(--font-architectural);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.brand-wordmark,
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.guide-item p,
+.hud-description,
+.dock-hint,
+.toast-message,
+.meter-label,
+.active-quest-card p,
+.challenge-item,
+.discovery-lore,
+.map-subtitle,
+.map-dest-sub,
+.webgl-fallback p {
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.55;
+}
+
+.hud-title,
+.dock-status,
+.character-meta strong,
+.active-quest-card strong,
+.discovery-body h2,
+.map-header h2,
+.map-dest-title,
+.role-info h2,
+.guide-header h2,
+.config-intro h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.hud-subtitle,
+.strip-label,
+.map-dest-index {
+  font-family: var(--font-architectural);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.nav-pill,
+.seg-btn,
+.hud-toggle-btn,
+.hud-link-btn,
+.control-btn,
+.control-toggle,
+.return-link,
+.hud-btn,
+.op-btn,
+.swatch-btn,
+.option-pill,
+.enter-btn {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.035em;
+  text-transform: none;
+}
+
+.webgl-fallback h1,
+.webgl-fallback h2 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.08;
+}
+
+footer {
+  font-family: var(--font-body);
+}

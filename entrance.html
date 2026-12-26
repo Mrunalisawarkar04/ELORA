@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ÉLORIA | Royal Château Simulator — Entrance</title>
+  <meta
+    name="description"
+    content="Enter the ÉLORIA Royal Château Simulator. Choose Prince or Princess, customize your royal attire and atmosphere, and explore the 3D estate."
+  >
+  <link rel="icon" type="image/png" href="./assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Allura&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="./src/styles/game-entrance.css">
+  <link rel="stylesheet" href="./src/styles/typography.css">
+</head>
+<body>
+  <div class="entrance-backdrop" aria-hidden="true">
+    <div class="backdrop-image"></div>
+    <div class="backdrop-vignette"></div>
+    <canvas id="entrance-motes" class="entrance-motes"></canvas>
+  </div>
+
+  <header class="entrance-header">
+    <a class="brand-wordmark" href="./entrance.html" aria-label="ÉLORIA Simulator Entrance">
+      <span class="brand-crest" aria-hidden="true">♛</span>
+      <span>Éloria</span>
+    </a>
+
+    <nav class="entrance-nav" aria-label="Simulator navigation">
+      <button type="button" class="nav-pill open-guide-trigger" id="open-guide-btn">Guide</button>
+    </nav>
+  </header>
+
+  <main class="entrance-config-area" id="royal-configuration">
+    <div class="entrance-layout">
+      <section class="character-showcase" aria-label="Choose your character">
+        <div class="config-intro">
+          <span class="arrival-kicker">Chapter I · Your Arrival</span>
+          <h1>Who shall enter?</h1>
+        </div>
+
+        <span class="eyebrow character-label">Character</span>
+        <div class="role-grid" role="radiogroup" aria-label="Choose Prince or Princess">
+          <button
+            type="button"
+            class="role-card is-selected"
+            data-role="prince"
+            aria-pressed="true"
+          >
+            <div class="role-info">
+              <h2>Prince</h2>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="role-card"
+            data-role="princess"
+            aria-pressed="false"
+          >
+            <div class="role-info">
+              <h2>Princess</h2>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <section class="selection-card" aria-label="Character and game settings">
+        <div class="card-section-header">
+          <span class="eyebrow">Your Details</span>
+        </div>
+
+        <div class="config-row config-row--attire">
+          <div class="config-field">
+            <label for="royal-name-input" class="eyebrow">Name</label>
+            <input
+              id="royal-name-input"
+              class="royal-input"
+              type="text"
+              maxlength="28"
+              value="Prince Julian"
+              placeholder="Enter royal name"
+            >
+          </div>
+
+          <div class="config-field">
+            <span class="eyebrow">Attire</span>
+            <div class="swatch-group" id="attire-swatches" role="radiogroup" aria-label="Attire palette">
+              <button type="button" class="swatch-btn is-selected" data-attire="sapphire" title="Royal Sapphire">
+                <span class="swatch-dot" style="background:#26466d"></span>
+                <span>Sapphire</span>
+              </button>
+              <button type="button" class="swatch-btn" data-attire="crimson" title="Velvet Crimson">
+                <span class="swatch-dot" style="background:#7c2432"></span>
+                <span>Crimson</span>
+              </button>
+              <button type="button" class="swatch-btn" data-attire="emerald" title="Forest Emerald">
+                <span class="swatch-dot" style="background:#265642"></span>
+                <span>Emerald</span>
+              </button>
+              <button type="button" class="swatch-btn" data-attire="ivory" title="Champagne Ivory">
+                <span class="swatch-dot" style="background:#cbbba0"></span>
+                <span>Champagne</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="config-row">
+          <div class="config-field">
+            <span class="eyebrow">Time</span>
+            <div class="pill-group" role="radiogroup" aria-label="Starting time of day">
+              <button type="button" class="option-pill is-selected" data-mood="twilight">Twilight</button>
+              <button type="button" class="option-pill" data-mood="daylight">Daylight</button>
+              <button type="button" class="option-pill" data-mood="moonlight">Moonlight</button>
+            </div>
+          </div>
+
+          <div class="config-field">
+            <span class="eyebrow">Mode</span>
+            <div class="pill-group" role="radiogroup" aria-label="Simulator mode">
+              <button type="button" class="option-pill is-selected" data-mode="chronicle">Royal Chronicle</button>
+              <button type="button" class="option-pill" data-mode="freeroam">Free Roam</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="launch-bar">
+          <button type="button" class="enter-btn" id="enter-game-btn">
+            <span>Begin your journey</span>
+            <span class="enter-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="guide-modal" id="guide-modal" hidden role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="guide-panel">
+      <div class="guide-header">
+        <div>
+          <p class="eyebrow">Royal Operations Manual</p>
+          <h2 id="guide-title">How to Operate the Simulator</h2>
+        </div>
+        <button type="button" class="close-guide-btn" id="close-guide-btn" aria-label="Close guide">✕</button>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-item">
+          <h3>Full Keyboard &amp; Touch Play</h3>
+          <p>Move with <strong>W A S D</strong>, <strong>Arrows</strong>, or the slideable <strong>Navigation Pad</strong>. Rotate view with <strong>Q / U</strong> (or <strong>Ctrl + ← / →</strong>), press <strong>Shift</strong> to sprint, and <strong>Space</strong> to step.</p>
+        </div>
+        <div class="guide-item">
+          <h3>Gates &amp; Bend-Through</h3>
+          <p>Press <strong>Ctrl + G</strong> (or <strong>E</strong>) to open/close any gate—including the Secret Garden wooden gate—or press <strong>X</strong> (<strong>Bend</strong>) to duck under it and auto-stand once past!</p>
+        </div>
+        <div class="guide-item">
+          <h3>Interactive Royal Challenges</h3>
+          <p>Solve 9 multi-step trials using keys <strong>1–6</strong> or taps: Gatehouse Seal Lock, Fountain Chimes, Secret Key Vault, Sealed Letter Cipher, Ornate Mirror Bow (<strong>B</strong>), Conservatory Astrolabe, Pier Bell &amp; Moonlight Gazebo.</p>
+        </div>
+        <div class="guide-item">
+          <h3>Corner Mini-Map &amp; Shortcuts</h3>
+          <p>Track live position on the top-right <strong>Corner Mini-Map</strong>, press <strong>M</strong> + <strong>1–9 / 0</strong> for fast travel, <strong>Ctrl+L</strong> for lighting, <strong>Ctrl+K</strong> for camera, and <strong>?</strong> for all keys.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/game/entrance.js"></script>
+</body>
+</html>

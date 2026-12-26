@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ÉLORIA | Interactive 3D Estate</title>
+  <meta name="description" content="Explore the ÉLORIA 3D château estate with architectural spotlights, animated gates, interior halls, gardens, and alpine lake routes.">
+  <link rel="icon" type="image/png" href="./assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="./src/styles/preview.css">
+  <link rel="stylesheet" href="./src/styles/typography.css">
+</head>
+<body>
+
+  <div class="preview-shell">
+
+    <header class="preview-header">
+      <div class="preview-brand">
+        <a class="wordmark" href="./entrance.html">ÉLORIA</a>
+        <span class="stage-tag">3D Estate Architecture</span>
+      </div>
+
+      <div class="preview-actions">
+        <div class="control-group" role="group" aria-label="Atmosphere lighting">
+          <button class="control-btn is-active" type="button" data-mood="twilight">Twilight</button>
+          <button class="control-btn" type="button" data-mood="daylight">Daylight</button>
+          <button class="control-btn" type="button" data-mood="moonlight">Moonlight</button>
+        </div>
+        <button class="control-toggle is-active" id="spotlight-toggle-btn" type="button">Spotlights: On</button>
+        <button class="control-toggle is-active" id="fx-toggle-btn" type="button">3D Motes: On</button>
+        <button class="control-toggle is-active" id="hotspot-toggle-btn" type="button">Markers: On</button>
+        <a class="return-link" href="./entrance.html">Play Simulator</a>
+      </div>
+    </header>
+
+    <main id="eloria-3d-stage" class="stage" aria-label="Interactive 3D Château Viewport"></main>
+
+    <!-- Projected 3D clickable landmark markers -->
+    <div id="hotspot-layer" class="hotspot-layer" aria-label="Estate 3D landmarks"></div>
+
+    <!-- Minimal floating scene HUD -->
+    <div id="scene-hud" class="scene-hud" aria-live="polite">
+      <div class="hud-meta">
+        <p class="hud-index eyebrow" id="hud-index">01 / 10</p>
+      </div>
+      <h2 class="hud-title" id="hud-title">Terraced Citadel</h2>
+      <p class="hud-subtitle" id="hud-subtitle">Full Château Ridge and Alpine Lake</p>
+      <p class="hud-description" id="hud-description"></p>
+      <div class="hud-controls">
+        <button class="hud-btn" id="hud-gates-btn" type="button">Open Estate Gates</button>
+        <button class="hud-btn hud-btn--ghost" id="hud-aerial-btn" type="button">Aerial Overview</button>
+      </div>
+    </div>
+
+    <footer class="preview-dock">
+      <div class="dock-info">
+        <p class="eyebrow">Architectural Route</p>
+        <p class="dock-status" id="preview-status">Terraced Citadel</p>
+        <p class="dock-hint">Drag to orbit &middot; Scroll to zoom &middot; Click markers or waypoints</p>
+      </div>
+
+      <nav class="scene-strip" aria-label="Estate 3D destinations">
+        <button class="strip-btn is-active" type="button" data-chapter-id="aerial">
+          <span class="strip-index">01</span>
+          <span class="strip-label">Terraced Citadel</span>
+        </button>
+        <button class="strip-btn" type="button" data-chapter-id="gatehouse">
+          <span class="strip-index">02</span>
+          <span class="strip-label">Grand Entrance</span>
+        </button>
+        <button class="strip-btn" type="button" data-chapter-id="courtyard">
+          <span class="strip-index">03</span>
+          <span class="strip-label">Inner Courtyard</span>
+        </button>
+        <button class="strip-btn" type="button" data-chapter-id="grand-hall">
+          <span class="strip-index">04</span>
+          <span class="strip-label">Grand Hall</span>
+        </button>
+        <button class="strip-btn" type="button" data-chapter-id="staircase">
+          <span class="strip-index">05</span>
+          <span class="strip-label">Ceremonial Stair</span>
+        </button>
+        <button class="strip-btn" type="button" data-chapter-id="library">
+          <span class="strip-index">06</span>
+          <span class="strip-label">Library &amp; Mirror</span>
+        </button>
+        <button class="strip-btn" type="button" data-chapter-id="secret-garden">
+          <span class="strip-index">07</span>
+          <span class="strip-label">Secret Garden</span>
+        </button>
+        <button class="strip-btn" type="button" data-chapter-id="balcony">
+          <span class="strip-index">08</span>
+          <span class="strip-label">Balcony Overlook</span>
+        </button>
+        <button class="strip-btn" type="button" data-chapter-id="waterside">
+          <span class="strip-index">09</span>
+          <span class="strip-label">Lake Shore</span>
+        </button>
+        <button class="strip-btn" type="button" data-chapter-id="twilight-reflection">
+          <span class="strip-index">10</span>
+          <span class="strip-label">Reflecting Pool</span>
+        </button>
+      </nav>
+    </footer>
+
+  </div>
+
+  <script type="module" src="./src/scenes/previewScene.js"></script>
+</body>
+</html>

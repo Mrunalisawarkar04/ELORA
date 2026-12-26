@@ -1,0 +1,1048 @@
+/* =========================================================
+   ELORIA - game-entrance.css
+   Royal Château Simulator Entrance & Character Selection
+   ========================================================= */
+
+:root {
+  --navy:       #121b2b;
+  --navy-deep:  #0b111d;
+  --forest:     #18251f;
+  --ivory:      #f4f1e9;
+  --limestone:  #d4cab5;
+  --gold:       #b49a69;
+  --gold-bright:#d6ba84;
+  --ink:        #242820;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body:    "Manrope", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--navy-deep);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.entrance-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backdrop-image {
+  position: absolute;
+  inset: -4%;
+  background:
+    linear-gradient(110deg, rgb(11 17 29 / 88%) 0%, rgb(11 17 29 / 64%) 48%, rgb(11 17 29 / 86%) 100%),
+    url("../../assets/images/Grand entrance.png") center / cover no-repeat;
+  transform: scale(1.03);
+  filter: saturate(0.88) contrast(1.04);
+}
+
+.backdrop-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 25%, rgb(180 154 105 / 12%) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgb(24 37 31 / 38%) 0%, transparent 55%),
+    linear-gradient(to bottom, rgb(11 17 29 / 75%) 0%, transparent 25%, rgb(11 17 29 / 92%) 100%);
+}
+
+.entrance-motes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.entrance-header {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px clamp(20px, 4.5vw, 56px);
+}
+
+.entrance-header .brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ivory);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.brand-crest {
+  color: var(--gold);
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.entrance-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav-pill {
+  padding: 8px 15px;
+  border: 1px solid rgb(244 241 233 / 24%);
+  background: rgb(11 17 29 / 68%);
+  color: rgb(244 241 233 / 84%);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.nav-pill:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgb(18 27 43 / 88%);
+}
+
+.eyebrow {
+  display: block;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* Selection Card */
+.selection-card {
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid rgb(212 202 181 / 24%);
+  background: rgb(11 17 29 / 82%);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 28px 70px rgb(0 0 0 / 50%);
+}
+
+.card-section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.card-section-header .eyebrow {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.role-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 12px;
+  border: 1px solid rgb(244 241 233 / 18%);
+  background: rgb(18 27 43 / 62%);
+  color: var(--ivory);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.role-card:hover {
+  border-color: rgb(180 154 105 / 65%);
+}
+
+.role-card.is-selected {
+  border-color: var(--gold);
+  background: linear-gradient(155deg, rgb(180 154 105 / 18%) 0%, rgb(18 27 43 / 88%) 75%);
+  box-shadow: inset 0 0 0 1px rgb(180 154 105 / 35%);
+}
+
+.role-info h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.config-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.config-row--attire {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+
+.config-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.royal-input {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1px solid rgb(244 241 233 / 22%);
+  background: rgb(11 17 29 / 75%);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 160ms ease;
+}
+
+.royal-input:focus {
+  border-color: var(--gold);
+}
+
+.swatch-group,
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatch-btn,
+.option-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid rgb(244 241 233 / 20%);
+  background: rgb(18 27 43 / 65%);
+  color: rgb(244 241 233 / 78%);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.swatch-btn:hover,
+.option-pill:hover {
+  border-color: rgb(180 154 105 / 60%);
+  color: var(--ivory);
+}
+
+.swatch-btn.is-selected,
+.option-pill.is-selected {
+  border-color: var(--gold);
+  background: rgb(180 154 105 / 24%);
+  color: var(--gold-bright);
+}
+
+.swatch-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgb(244 241 233 / 45%);
+}
+
+.launch-bar {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgb(244 241 233 / 14%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 26px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--navy-deep);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.enter-btn:hover {
+  background: var(--gold-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgb(180 154 105 / 28%);
+}
+
+.enter-arrow {
+  font-size: 16px;
+  transition: transform 180ms ease;
+}
+
+.enter-btn:hover .enter-arrow {
+  transform: translateX(3px);
+}
+
+/* Controls Guide Modal */
+.guide-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgb(6 10 18 / 78%);
+  backdrop-filter: blur(8px);
+}
+
+.guide-modal[hidden] {
+  display: none;
+}
+
+.guide-panel {
+  width: 100%;
+  max-width: 720px;
+  padding: 28px;
+  border: 1px solid rgb(180 154 105 / 40%);
+  background: var(--navy);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 60%);
+}
+
+.guide-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.guide-header h2 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.close-guide-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgb(244 241 233 / 24%);
+  background: transparent;
+  color: var(--ivory);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.close-guide-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.guide-item {
+  padding: 15px;
+  border: 1px solid rgb(244 241 233 / 14%);
+  background: rgb(11 17 29 / 65%);
+}
+
+.guide-item h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+}
+
+.guide-item p {
+  font-size: 12.5px;
+  color: rgb(244 241 233 / 80%);
+}
+
+@media (max-width: 960px) {
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .entrance-header {
+    padding: 14px 16px;
+  }
+
+  .enter-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Regal landing-page treatment */
+:root {
+  --navy: #100b1b;
+  --navy-deep: #080610;
+  --forest: #211629;
+  --ivory: #fff7e8;
+  --limestone: #ead9b5;
+  --gold: #c6a15f;
+  --gold-bright: #f0d99e;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  overflow-x: hidden;
+  background: #080610;
+}
+
+.entrance-backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(760px, 100svh);
+}
+
+.backdrop-image {
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(12 7 22 / 58%), rgb(28 12 38 / 20%) 50%, rgb(12 7 22 / 64%)),
+    linear-gradient(0deg, #080610 0%, transparent 32%, rgb(15 8 25 / 24%) 100%),
+    url("../../assets/images/Opulent Candlelit Palace Ballroom.png") center 48% / cover no-repeat;
+  filter: saturate(0.82) contrast(1.05);
+  transform: none;
+}
+
+.backdrop-vignette {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgb(137 71 145 / 28%), transparent 58%),
+    linear-gradient(180deg, rgb(8 6 16 / 12%) 0%, transparent 48%, #080610 100%);
+}
+
+.entrance-header {
+  min-height: 68px;
+  padding: 12px clamp(20px, 5vw, 72px);
+  border-bottom: 1px solid rgb(211 173 101 / 56%);
+  background: rgb(8 6 16 / 93%);
+}
+
+.brand-wordmark {
+  gap: 12px;
+  font-size: 19px;
+  letter-spacing: 0.26em;
+}
+
+.brand-crest {
+  color: var(--gold-bright);
+}
+
+.entrance-nav {
+  gap: clamp(12px, 2.4vw, 32px);
+}
+
+.nav-pill {
+  padding: 7px 0;
+  border: 0;
+  background: transparent;
+  color: rgb(255 247 232 / 76%);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+.nav-pill:hover {
+  border: 0;
+  background: transparent;
+  color: var(--gold-bright);
+}
+
+.entrance-config-area {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: calc(100svh - 68px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 4vh, 40px) 18px;
+  background:
+    linear-gradient(180deg, rgb(8 6 16 / 32%), rgb(16 11 27 / 84%) 28%, #100b1b 100%);
+}
+
+.config-intro {
+  margin: 0 auto 18px;
+  text-align: center;
+}
+
+.entrance-layout .config-intro h1 {
+  color: var(--ivory);
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 400;
+}
+
+.selection-card {
+  width: min(820px, 100%);
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid rgb(214 181 126 / 28%);
+  background: rgb(8 6 16 / 78%);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 28%);
+  backdrop-filter: blur(12px);
+}
+
+.role-card {
+  border-color: rgb(232 213 177 / 18%);
+  background: linear-gradient(145deg, rgb(67 43 75 / 36%), rgb(19 13 29 / 92%));
+}
+
+.role-card.is-selected {
+  border-color: var(--gold);
+  background: linear-gradient(145deg, rgb(129 80 136 / 28%), rgb(23 15 33 / 96%));
+}
+
+.entrance-layout .role-info h2 {
+  color: var(--ivory);
+}
+
+.royal-input,
+.swatch-btn,
+.option-pill {
+  border-color: rgb(232 213 177 / 22%);
+  background-color: rgb(21 14 31 / 90%);
+}
+
+.enter-btn {
+  border-color: #e3c37b;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #87509a, #351e47);
+  color: #fff5dc;
+}
+
+.enter-btn:hover {
+  background: linear-gradient(135deg, #a36cb2, #462456);
+}
+
+.role-card:focus-visible,
+.swatch-btn:focus-visible,
+.option-pill:focus-visible,
+.enter-btn:focus-visible,
+.nav-pill:focus-visible,
+.royal-input:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+.guide-panel {
+  border-color: rgb(214 181 126 / 48%);
+  background: #100b1b;
+}
+
+.guide-item {
+  border-color: rgb(232 213 177 / 16%);
+  background: rgb(8 6 16 / 75%);
+}
+
+@media (max-width: 600px) {
+  .entrance-header {
+    min-height: 62px;
+    padding: 10px 16px;
+  }
+
+  .brand-wordmark {
+    font-size: 16px;
+  }
+
+  .entrance-nav {
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .nav-pill {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  .entrance-config-area {
+    min-height: calc(100svh - 62px);
+    padding: 22px 14px;
+  }
+
+  .config-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .role-grid {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .selection-card {
+    padding: 18px 14px;
+  }
+
+  .card-section-header {
+    margin-bottom: 10px;
+  }
+
+  .guide-panel {
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 22px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Calligraphic arrival screen */
+.backdrop-image {
+  background:
+    linear-gradient(90deg, rgb(29 12 9 / 48%), rgb(37 17 13 / 34%) 52%, rgb(18 10 10 / 48%)),
+    linear-gradient(0deg, rgb(15 8 8 / 50%), transparent 48%),
+    url("../../assets/images/Opulent Candlelit Palace Ballroom.png") center 48% / cover no-repeat;
+  filter: saturate(0.94) contrast(1.04);
+}
+
+.backdrop-vignette {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgb(191 128 70 / 16%), transparent 62%),
+    linear-gradient(180deg, rgb(16 8 8 / 18%), transparent 55%, rgb(12 7 8 / 60%));
+}
+
+.entrance-header {
+  background: rgb(18 9 8 / 74%);
+  border-bottom-color: rgb(221 185 128 / 38%);
+  backdrop-filter: blur(8px);
+}
+
+.entrance-header .brand-wordmark {
+  gap: 8px;
+  font-family: "Allura", cursive;
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  text-transform: none;
+}
+
+.brand-crest {
+  font-size: 17px;
+}
+
+.entrance-config-area {
+  min-height: calc(100svh - 68px);
+  justify-content: center;
+  padding: clamp(24px, 5vh, 52px) clamp(20px, 5vw, 72px);
+  background: linear-gradient(180deg, rgb(20 9 8 / 10%), rgb(14 8 9 / 34%));
+}
+
+.entrance-layout {
+  display: grid;
+  width: min(1160px, 100%);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+  margin: 0 auto;
+}
+
+.character-showcase {
+  min-width: 0;
+}
+
+.config-intro {
+  margin: 0 0 24px;
+  text-align: left;
+}
+
+.arrival-kicker {
+  display: block;
+  margin-bottom: 4px;
+  color: #e4c18c;
+  font-family: var(--font-architectural);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.entrance-layout .config-intro h1 {
+  color: #fff3df;
+  font-family: "Allura", cursive;
+  font-size: clamp(54px, 6vw, 74px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.92;
+  white-space: nowrap;
+  text-shadow: 0 4px 28px rgb(22 8 5 / 62%);
+}
+
+.character-showcase .character-label {
+  margin-bottom: 8px;
+  color: #f0d7b2;
+  font-family: "Allura", cursive;
+  font-size: 29px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+}
+
+.role-grid {
+  gap: 14px;
+  margin-bottom: 0;
+}
+
+.role-card {
+  position: relative;
+  min-height: 290px;
+  overflow: hidden;
+  justify-content: flex-end;
+  padding: 24px 12px;
+  border: 1px solid rgb(237 198 139 / 42%);
+  border-radius: 46% 46% 3px 3px / 24% 24% 3px 3px;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgb(211 151 93 / 24%), transparent 58%),
+    linear-gradient(180deg, rgb(75 39 30 / 54%), rgb(18 10 12 / 88%));
+  box-shadow: inset 0 0 36px rgb(226 172 106 / 8%), 0 18px 34px rgb(0 0 0 / 28%);
+  text-align: center;
+}
+
+.role-card::before {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgb(239 204 155 / 38%);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+
+.role-card::after {
+  position: absolute;
+  top: 31%;
+  left: 50%;
+  color: rgb(237 198 139 / 56%);
+  content: "♔";
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 6vw, 72px);
+  line-height: 1;
+  opacity: 0.72;
+  transform: translate(-50%, -50%);
+  text-shadow: 0 0 24px rgb(237 198 139 / 30%);
+  transition: color 180ms ease, text-shadow 180ms ease;
+}
+
+.role-card[data-role="princess"]::after {
+  content: "♕";
+}
+
+.role-card.is-selected,
+.role-card:hover {
+  border-color: #f0ca8e;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgb(236 184 116 / 32%), transparent 58%),
+    linear-gradient(180deg, rgb(102 55 38 / 62%), rgb(25 12 14 / 90%));
+  box-shadow: inset 0 0 0 1px rgb(237 198 139 / 28%), 0 0 34px rgb(206 143 78 / 18%);
+}
+
+.role-card.is-selected::after,
+.role-card:hover::after {
+  color: #f6dbac;
+  text-shadow: 0 0 30px rgb(242 198 135 / 62%);
+}
+
+.role-info {
+  position: relative;
+  z-index: 1;
+}
+
+.entrance-layout .role-info h2 {
+  color: #fff0d7;
+  font-family: "Allura", cursive;
+  font-size: clamp(38px, 4vw, 48px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  text-shadow: 0 2px 14px rgb(0 0 0 / 58%);
+}
+
+.selection-card {
+  position: relative;
+  isolation: isolate;
+  width: min(560px, 100%);
+  padding: clamp(22px, 3vw, 34px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #37271e;
+  backdrop-filter: none;
+}
+
+.selection-card::before {
+  position: absolute;
+  z-index: 0;
+  inset: -66px -46px;
+  background: url("../../assets/images/letter for enterance.png") center / 100% 100% no-repeat;
+  content: "";
+  pointer-events: none;
+}
+
+.selection-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card-section-header {
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgb(98 63 42 / 26%);
+}
+
+.selection-card .eyebrow {
+  margin-bottom: 5px;
+  color: #704b32;
+  font-family: "Allura", cursive;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+}
+
+.royal-input {
+  border-color: rgb(92 61 43 / 42%);
+  background: rgb(255 249 236 / 54%);
+  color: #342319;
+  font-family: var(--font-display);
+  font-size: 17px;
+}
+
+.royal-input::placeholder {
+  color: rgb(52 35 25 / 54%);
+}
+
+.royal-input:focus {
+  border-color: #754c30;
+}
+
+.swatch-btn,
+.option-pill {
+  border-color: rgb(95 64 44 / 40%);
+  background: rgb(255 248 231 / 48%);
+  color: #493426;
+  letter-spacing: 0.025em;
+  text-transform: none;
+}
+
+.swatch-dot {
+  border-color: rgb(66 45 32 / 46%);
+}
+
+.swatch-btn:hover,
+.option-pill:hover,
+.swatch-btn.is-selected,
+.option-pill.is-selected {
+  border-color: #815a37;
+  background: rgb(117 77 48 / 16%);
+  color: #39251a;
+}
+
+.launch-bar {
+  border-top-color: rgb(98 63 42 / 26%);
+}
+
+.selection-card .enter-btn {
+  min-width: 205px;
+  justify-content: center;
+  border-color: #684128;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #74482d, #4a2d24);
+  color: #fff0d7;
+  font-family: "Allura", cursive;
+  font-size: 27px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+}
+
+.enter-btn:hover {
+  background: linear-gradient(135deg, #87583a, #593629);
+  box-shadow: 0 10px 24px rgb(81 48 30 / 28%);
+}
+
+.role-card:focus-visible,
+.swatch-btn:focus-visible,
+.option-pill:focus-visible,
+.enter-btn:focus-visible,
+.nav-pill:focus-visible,
+.royal-input:focus-visible {
+  outline: 2px solid #f2d39e;
+  outline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .entrance-layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 28px;
+  }
+
+  .role-card {
+    min-height: 250px;
+  }
+}
+
+@media (max-width: 700px) {
+  .entrance-config-area {
+    min-height: calc(100svh - 62px);
+    padding: 24px 16px 32px;
+  }
+
+  .entrance-layout {
+    max-width: 520px;
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .config-intro {
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .entrance-layout .config-intro h1 {
+    font-size: clamp(48px, 11vw, 66px);
+  }
+
+  .character-showcase .character-label {
+    margin-bottom: 4px;
+    font-size: 23px;
+    text-align: center;
+  }
+
+  .role-grid {
+    gap: 12px;
+  }
+
+  .role-card {
+    min-height: 158px;
+    padding: 18px 10px;
+  }
+
+  .role-card::after {
+    top: 36%;
+    font-size: 52px;
+  }
+
+  .role-info h2 {
+    font-size: 35px;
+  }
+
+  .selection-card {
+    width: 100%;
+    padding: 18px 24px;
+  }
+
+  .selection-card::before {
+    inset: -44px 0;
+  }
+
+  .config-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .config-row--attire {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  }
+
+  .swatch-group,
+  .pill-group {
+    gap: 6px;
+  }
+
+  .swatch-btn,
+  .option-pill {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  .launch-bar {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .enter-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 54px;
+    padding: 9px 16px;
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 380px) {
+  .role-card {
+    min-height: 168px;
+  }
+
+  .selection-card {
+    padding: 18px 14px;
+  }
+
+  .config-row {
+    grid-template-columns: 1fr;
+  }
+
+  .config-row--attire {
+    grid-template-columns: 1fr;
+  }
+}
